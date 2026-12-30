@@ -89,7 +89,7 @@ window.upgrades = function(game) {
 				game.auto_sell_multiplier = .01 * upgrade.level;
 			}
 		},
-				{
+		{
 			id: 'efficient_capacitors',
 			type: 'other',
 			title: 'Efficient Capacitors',
