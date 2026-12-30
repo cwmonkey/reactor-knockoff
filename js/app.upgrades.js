@@ -99,6 +99,7 @@ window.upgrades = function(game) {
 			onclick: function(upgrade) {
 				game.capacitor_fuelcell_multiplier = upgrade.level;
 			}
+		},
 		{
 			id: 'improved_wiring',
 			type: 'other',
