@@ -200,6 +200,7 @@ var set_defaults = function() {
 	game.transfer_plating_multiplier = 0;
 	game.heat_power_multiplier = 0;
 	game.heat_controlled = 0;
+	game.capacitor_fuelcell_multiplier = 0;
 	game.time_flux = true;
 	game.heat_outlet_controlled = 0;
 	game.altered_max_heat = game.base_max_heat;
