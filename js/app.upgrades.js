@@ -89,6 +89,16 @@ window.upgrades = function(game) {
 				game.auto_sell_multiplier = .01 * upgrade.level;
 			}
 		},
+				{
+			id: 'efficient_capacitors',
+			type: 'other',
+			title: 'Efficient Capacitors',
+			description: 'Each fuel cell increases the amount of power that capacitors can hold by 2% per level of upgrade per level of fuel cell.',
+			cost: 100,
+			multiplier: 10,
+			onclick: function(upgrade) {
+				game.capacitor_fuelcell_multiplier = upgrade.level;
+			}
 		{
 			id: 'improved_wiring',
 			type: 'other',
