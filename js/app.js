@@ -692,6 +692,17 @@ var update_tiles = function() {
 
 	part_count = 0;
 
+	// Count individual active fuel cells
+	var fuelcell_count = 0;
+
+	for (var i = 0; i < game.active_tiles_2d.length; i++) {
+   	 	var fuelcell = game.active_tiles_2d[i];
+
+    	if (fuelcell.part && fuelcell.activated && fuelcell.part.category === 'cell') {
+        	fuelcell_count += fuelcell.part.cell_count;
+   		}
+	}
+
 	for ( tile of game.active_tiles_2d ){
 		// Enable all disabled tile in active tiles
 		if ( tile.enabled === false ){
@@ -767,7 +778,13 @@ var update_tiles = function() {
 
 			// Capacitors/Plating
 			if ( tile_part.reactor_power ) {
-				max_power += tile_part.reactor_power;
+   			 var capacitor_multiplier = 1;
+
+   			 if (tile_part.category === 'capacitor') {
+      			  capacitor_multiplier += 0.02 * game.capacitor_fuelcell_multiplier * fuelcell_count;
+   						 }
+
+  			  max_power += tile_part.reactor_power * capacitor_multiplier;
 			}
 
 			if ( tile_part.reactor_heat ) {
