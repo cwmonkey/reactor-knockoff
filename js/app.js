@@ -69,7 +69,7 @@ var Game = class {
 		// settings
 		this.version = '1.3.2';
 		this.base_cols = 14;
-		this.base_rows = 11;
+		this.base_rows = 14;
 		this.max_cols = 35;
 		this.max_rows = 32;
 		this.debug = false;
