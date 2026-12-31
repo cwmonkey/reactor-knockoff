@@ -664,6 +664,15 @@ window.upgrades = function(game) {
 				game.epart_onclick(upgrade);
 			}
 		}
+		{
+    		id: 'test_hazardous',
+    		type: 'hazardous_upgrade_upgrades',
+    		title: 'Test Hazardous Upgrade',
+    		description: 'Testing the new menu.',
+   		 	cost: 1,
+    		multiplier: 1,
+    		onclick: function(upgrade) {}
+		},
 	];
 
 	for ( var i = 1; i <= 6; i++ ) {
