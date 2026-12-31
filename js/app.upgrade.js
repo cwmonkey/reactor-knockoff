@@ -9,6 +9,7 @@ var Upgrade = function(upgrade) {
 	this.part = upgrade.part || null;
 	this.erequires = upgrade.erequires || null;
 	this.ecost = upgrade.ecost || 0;
+	this.hcost = upgrade.hcost || 0;
 	this.$el = $('<button class="upgrade">');
 	this.$el.id = upgrade.id;
 	this.$el.upgrade = upgrade;
@@ -31,7 +32,17 @@ Upgrade.prototype.setLevel = function(level) {
 	this.level = level;
 	this.$levels.innerHTML = level;
 
-	if ( this.ecost ) {
+	if ( this.hcost ) {
+
+    	this.hcost = this.upgrade.hcost + this.level;
+
+    	if ( this.level >= this.max_level ) {
+        this.display_cost = '--';
+    	} else {
+        this.display_cost = fmt(this.hcost);
+    	}
+
+	} else if ( this.ecost ) {
 		if ( this.upgrade.multiplier ) {
 			this.ecost = this.upgrade.ecost * Math.pow(this.upgrade.multiplier, this.level);
 		} else {
@@ -52,6 +63,7 @@ Upgrade.prototype.setLevel = function(level) {
 			this.display_cost = fmt(this.cost);
 		}
 	}
+	
 
 	this.upgrade.onclick(this);
 };
