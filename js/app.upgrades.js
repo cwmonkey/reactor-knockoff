@@ -669,7 +669,7 @@ window.upgrades = function(game) {
     		type: 'hazardous_upgrade_upgrades',
     		title: 'Test Hazardous Upgrade',
     		description: 'Testing the new menu.',
-   		 	cost: 1,
+   		 	hcost: 1,
     		multiplier: 1,
     		onclick: function(upgrade) {}
 		}
