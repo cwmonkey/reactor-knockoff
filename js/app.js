@@ -492,6 +492,28 @@ var update_highest_ever_exotic_particles = function() {
 };
 	
 /////////////////////////////
+// Refactor
+/////////////////////////////
+
+window.refactor = function() {
+    // Check eligibility
+    if (window.highest_ever_exotic_particles < 10000000) {
+        return;
+    }
+
+    // Calculate total milestone rewards
+    var total_milestone_reward =
+        Math.floor(Math.log10(window.highest_ever_exotic_particles)) + 1;
+
+    // Calculate newly earned HP
+    var new_hp = Math.max(
+        0,
+        total_milestone_reward - window.hazardous_particles_earned
+    );
+
+};	
+	
+/////////////////////////////
 // Reboot (Decoupled)
 /////////////////////////////
 
