@@ -694,7 +694,7 @@ var update_tiles = function() {
 	part_count = 0;
 
 	// Count individual active fuel cells
-	var fuelcell_count = 0;
+	fuelcell_count = 0;
 
 	for (var i = 0; i < game.active_tiles_2d.length; i++) {
    	 	var fuelcell = game.active_tiles_2d[i];
@@ -703,6 +703,10 @@ var update_tiles = function() {
         	fuelcell_count += fuelcell.part.cell_count;
    		}
 	}
+
+	for (var i = 1; i <= 6; i++) {
+    	game.part_objects['capacitor' + i].updateDescription();
+		}
 
 	for ( tile of game.active_tiles_2d ){
 		// Enable all disabled tile in active tiles
