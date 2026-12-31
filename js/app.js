@@ -69,7 +69,7 @@ var Game = class {
 		// settings
 		this.version = '1.3.2';
 		this.base_cols = 14;
-		this.base_rows = 11;
+		this.base_rows = 14;
 		this.max_cols = 35;
 		this.max_rows = 32;
 		this.debug = false;
@@ -180,6 +180,7 @@ var heat_multiplier;
 var protium_particles;
 
 var total_exotic_particles = 0;
+var fuelcell_count = 0;
 
 var set_defaults = function() {
 	game.current_heat = 0;
@@ -200,6 +201,7 @@ var set_defaults = function() {
 	game.transfer_plating_multiplier = 0;
 	game.heat_power_multiplier = 0;
 	game.heat_controlled = 0;
+	game.capacitor_fuelcell_multiplier = 0;
 	game.time_flux = true;
 	game.heat_outlet_controlled = 0;
 	game.altered_max_heat = game.base_max_heat;
@@ -314,6 +316,9 @@ var saves = function() {
 			exotic_particles: game.exotic_particles,
 			current_exotic_particles: game.current_exotic_particles,
 			total_exotic_particles: total_exotic_particles,
+			hazardous_particles: window.hazardous_particles,
+			highest_ever_exotic_particles: window.highest_ever_exotic_particles,
+			hazardous_particles_earned: window.hazardous_particles_earned,
 			buttons_state: game.ui.toggle_buttons_saves(),
 			protium_particles: protium_particles,
 			current_objective: current_objective,
@@ -348,12 +353,26 @@ var loads = function(rks) {
 		game.exotic_particles = rks.exotic_particles || game.exotic_particles;
 		game.current_exotic_particles = rks.current_exotic_particles || game.current_exotic_particles;
 		total_exotic_particles = rks.total_exotic_particles || total_exotic_particles;
-		ui.say('var', 'total_exotic_particles', total_exotic_particles);
 
-		max_heat = rks.max_heat || max_heat;
-		game.manual_heat_reduce = rks.manual_heat_reduce || game.manual_heat_reduce;
-		game.paused = rks.paused || game.paused;
-		current_objective = rks.current_objective || current_objective;
+		window.hazardous_particles = rks.hazardous_particles || 0;
+		window.highest_ever_exotic_particles = rks.highest_ever_exotic_particles || 0;
+		window.hazardous_particles_earned = rks.hazardous_particles_earned || 0;
+		update_hazardous_particles_display();
+
+		// Update HEEP for existing saves
+		window.highest_ever_exotic_particles = Math.max(
+    		window.highest_ever_exotic_particles,
+    		total_exotic_particles + game.exotic_particles
+		);
+
+		// Update HEEP display
+		document.getElementById('highest_ever_exotic_particles').textContent =
+    		window.highest_ever_exotic_particles.toLocaleString();
+
+		update_refactor_reward_display();
+		
+ui.say('var', 'highest_ever_exotic_particles', window.highest_ever_exotic_particles);
+ui.say('var', 'total_exotic_particles', total_exotic_particles);
 
 		protium_particles = rks.protium_particles || protium_particles;
 		// If ether offline tick been disabled in the save or game
@@ -459,7 +478,83 @@ var loads = function(rks) {
 }
 
 game.loads = loads;
+	
+/////////////////////////////
+// Highest Ever Exotic Particles
+/////////////////////////////
 
+var update_highest_ever_exotic_particles = function() {
+    var total_produced = total_exotic_particles + game.exotic_particles;
+
+    if (total_produced > window.highest_ever_exotic_particles) {
+        window.highest_ever_exotic_particles = total_produced;
+    }
+
+    document.getElementById('highest_ever_exotic_particles').textContent =
+        window.highest_ever_exotic_particles.toLocaleString();
+};
+
+var update_hazardous_particles_display = function() {
+    document.getElementById('hazardous_particles').textContent =
+        window.hazardous_particles.toLocaleString();
+
+    document.getElementById('total_hazardous_particles').textContent =
+        window.hazardous_particles_earned.toLocaleString();
+};
+
+var calculate_refactor_reward = function() {
+    if (window.highest_ever_exotic_particles < 10000000) {
+        return 0;
+    }
+
+    var total_milestone_reward =
+        Math.floor(Math.log10(window.highest_ever_exotic_particles)) + 1;
+
+    return Math.max(
+        0,
+        total_milestone_reward - window.hazardous_particles_earned
+    );
+};
+	
+var update_refactor_reward_display = function() {
+    document.getElementById('refactor_hazardous_particles').textContent =
+        calculate_refactor_reward().toLocaleString();
+};
+/////////////////////////////
+// Refactor
+/////////////////////////////
+
+window.refactor = function() {
+    // Check eligibility
+    if (window.highest_ever_exotic_particles < 10000000) {
+        return;
+    }
+
+    // Calculate total milestone rewards
+    var total_milestone_reward =
+        Math.floor(Math.log10(window.highest_ever_exotic_particles)) + 1;
+
+    // Calculate newly earned HP
+	var new_hp = calculate_refactor_reward();
+	// Award Hazardous Particles
+	window.hazardous_particles += new_hp;
+	window.hazardous_particles_earned += new_hp;
+	// Perform a full reboot and refund
+	window.reboot(true);
+	// Wipe all Exotic Particles
+	game.exotic_particles = 0;
+	game.current_exotic_particles = 0;
+	total_exotic_particles = 0;
+
+	// Update EP displays
+	ui.say('var', 'exotic_particles', game.exotic_particles);
+	ui.say('var', 'current_exotic_particles', game.current_exotic_particles);
+	ui.say('var', 'total_exotic_particles', total_exotic_particles);
+	
+	update_hazardous_particles_display();
+	
+};	
+	
 /////////////////////////////
 // Reboot (Decoupled)
 /////////////////////////////
@@ -691,6 +786,21 @@ var update_tiles = function() {
 
 	part_count = 0;
 
+	// Count individual active fuel cells
+	fuelcell_count = 0;
+
+	for (var i = 0; i < game.active_tiles_2d.length; i++) {
+   	 	var fuelcell = game.active_tiles_2d[i];
+
+    	if (fuelcell.part && fuelcell.activated && fuelcell.part.category === 'cell') {
+        	fuelcell_count += fuelcell.part.cell_count;
+   		}
+	}
+
+	for (var i = 1; i <= 6; i++) {
+    	game.part_objects['capacitor' + i].updateDescription();
+		}
+
 	for ( tile of game.active_tiles_2d ){
 		// Enable all disabled tile in active tiles
 		if ( tile.enabled === false ){
@@ -766,7 +876,13 @@ var update_tiles = function() {
 
 			// Capacitors/Plating
 			if ( tile_part.reactor_power ) {
-				max_power += tile_part.reactor_power;
+   			 var capacitor_multiplier = 1;
+
+   			 if (tile_part.category === 'capacitor') {
+      			  capacitor_multiplier += 0.02 * game.capacitor_fuelcell_multiplier * fuelcell_count;
+   						 }
+
+  			  max_power += tile_part.reactor_power * capacitor_multiplier;
 			}
 
 			if ( tile_part.reactor_heat ) {
@@ -1030,7 +1146,13 @@ var Part = class {
 			.replace(/%multi_cell_description/, multi_cell_description)
 			.replace(/%power_increase/, fmt(this.power_increase))
 			.replace(/%heat_increase/, fmt(this.heat_increase))
-			.replace(/%reactor_power/, fmt(this.reactor_power))
+			.replace(/%reactor_power/, fmt(
+   			 	this.reactor_power * (
+        			this.part.category === 'capacitor'
+            			? 1 + 0.02 * game.capacitor_fuelcell_multiplier * fuelcell_count
+            			: 1
+    			)
+			))
 			.replace(/%reactor_heat/, fmt(this.reactor_heat))
 			.replace(/%ticks/, fmt(this.ticks))
 			.replace(/%containment/, fmt(this.containment))
@@ -1357,7 +1479,10 @@ var upgrade_locations = {
 	experimental_cells: $('#experimental_cells'),
 	experimental_cells_boost: $('#experimental_cell_boost'),
 	experimental_parts: $('#experimental_parts'),
-	experimental_particle_accelerators: $('#experimental_particle_accelerators')
+	experimental_particle_accelerators: $('#experimental_particle_accelerators'),
+	hazardous_new_cells: $('#hazardous_new_cells'),
+	hazardous_cell_upgrades: $('#hazardous_cell_upgrades'),
+	hazardous_upgrade_upgrades: $('#hazardous_upgrade_upgrades')
 };
 
 var create_upgrade = function(u) {
@@ -1393,6 +1518,9 @@ var upgrade_func = function(upgrade) {
 	) {
 		game.current_exotic_particles -= upgrade.ecost;
 		ui.say('var', 'current_exotic_particles', game.current_exotic_particles);
+	} else if ( upgrade.hcost && window.hazardous_particles >= upgrade.hcost ) {
+    	window.hazardous_particles -= upgrade.hcost;
+    	update_hazardous_particles_display();
 	} else if ( upgrade.cost && game.current_money >= upgrade.cost ) {
 		game.current_money -= upgrade.cost;
 		ui.say('var', 'current_money', game.current_money);
@@ -1449,6 +1577,11 @@ window.check_upgrades_affordability = function( ) {
 					upgrade.ecost
 					&& (!upgrade.erequires || game.upgrade_objects[upgrade.erequires].level)
 					&& (game.current_exotic_particles > upgrade.ecost)
+				)
+				||
+				(
+   			 		upgrade.hcost
+    				&& window.hazardous_particles >= upgrade.hcost
 				)
 			)
 		) {
@@ -1892,6 +2025,7 @@ var offline_ticks = function(ticks) {
 
 	if ( ep_gain > 0 ) {
 		game.exotic_particles += ep_gain;
+		update_highest_ever_exotic_particles();
 		ui.say('var', 'exotic_particles', game.exotic_particles);
 	}
 
@@ -2082,6 +2216,7 @@ var _game_loop = function() {
 
 					if ( ep_gain > 0 ) {
 						game.exotic_particles += ep_gain;
+						update_highest_ever_exotic_particles();
 						ui.say('var', 'exotic_particles', game.exotic_particles);
 					}
 				}
@@ -2506,6 +2641,7 @@ var check_objectives = function() {
 			ui.say('var', 'current_money', game.current_money);
 		} else if ( objective.ep_reward ) {
 			game.exotic_particles += objective.ep_reward;
+			update_highest_ever_exotic_particles();
 			ui.say('var', 'exotic_particles', game.exotic_particles);
 		}
 

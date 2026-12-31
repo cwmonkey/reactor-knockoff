@@ -140,6 +140,7 @@
 								<button id="show_reactor" class="nav" data-section="reactor_upgrades" data-page="reactor_section">Reactor</button>
 								<button id="show_upgrades" class="nav" data-section="reactor_upgrades" data-page="upgrades_section">Upgrades</button>
 								<button id="show_experiments" class="nav" data-section="reactor_upgrades" data-page="experimental_upgrades_section">Experiments</button>
+								<button id="show_hazardous_upgrades" class="nav" data-section="reactor_upgrades" data-page="hazardous_upgrades_section">Hazardous Upgrades</button>
 							</menu>
 
 							<menu>
@@ -443,6 +444,37 @@
 									All of the above applies, however this will undo all your experiment upgrades and refund all your Exotic Particles.
 								</p>
 							</div>
+						</section>
+
+						<!-- Hazardous Upgrades -->
+						<section id="hazardous_upgrades_section" class="page">
+    						<h2 class="heading">Hazardous Upgrades</h2>
+							
+								<p id="hazardous_particles_display">
+    								Hazardous Particles: 
+    								<span id="hazardous_particles">0</span> /
+    								<span id="total_hazardous_particles">0</span>
+								</p>
+							
+    							<div id="hazardous_upgrades" class="subpanel">
+									<div id="hazardous_new_cells"></div>
+
+									<div id="hazardous_cell_upgrades"></div>
+
+									<div id="hazardous_upgrade_upgrades"></div>
+									
+								<div id="refactor_section" class="explanitory">
+									<p id="heep_display">
+   	 									Highest Ever Exotic Particles:
+    									<span id="highest_ever_exotic_particles">0</span>
+									</p>
+    								<button id="refactor">Refactor for <span id="refactor_hazardous_particles">0</span> Hazardous Particles (HP)</button>
+    								<p>
+        								Refactoring will completely reset your reactor, upgrades, experiments, money, and Exotic Particles. In exchange, you will receive Hazardous Particles based on your highest Exotic Particle production.
+    								</p>
+									</div>
+
+    						</div>
 						</section>
 					</div>
 				</div>

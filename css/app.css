@@ -676,10 +676,16 @@ menu {
 }
 
 #reboot_section,
-#refund_section {
+#refund_section,
+#refactor_section {
 	max-width: 37em;
 	margin: 2em auto 0;
 	text-align: center;
+	
+}
+
+#heep_display {
+    margin-bottom: 1.5em;
 }
 
 #reactor_upgrades .explanitory button {
@@ -889,6 +895,7 @@ menu {
 #perpetual_capacitors .image,
 #active_venting .image,
 #active_exchangers .image,
+#efficient_capacitors .image,
 #improved_power_lines .image,
 #improved_wiring .image {
 	background-image: url("../img/capacitor_1.gif");
