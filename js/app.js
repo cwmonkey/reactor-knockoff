@@ -499,7 +499,25 @@ var update_hazardous_particles_display = function() {
     document.getElementById('total_hazardous_particles').textContent =
         window.hazardous_particles_earned.toLocaleString();
 };
+
+var calculate_refactor_reward = function() {
+    if (window.highest_ever_exotic_particles < 10000000) {
+        return 0;
+    }
+
+    var total_milestone_reward =
+        Math.floor(Math.log10(window.highest_ever_exotic_particles)) + 1;
+
+    return Math.max(
+        0,
+        total_milestone_reward - window.hazardous_particles_earned
+    );
+};
 	
+var update_refactor_reward_display = function() {
+    document.getElementById('refactor_hazardous_particles').textContent =
+        calculate_refactor_reward().toLocaleString();
+};
 /////////////////////////////
 // Refactor
 /////////////////////////////
@@ -515,10 +533,7 @@ window.refactor = function() {
         Math.floor(Math.log10(window.highest_ever_exotic_particles)) + 1;
 
     // Calculate newly earned HP
-    var new_hp = Math.max(
-        0,
-        total_milestone_reward - window.hazardous_particles_earned
-    );
+	var new_hp = calculate_refactor_reward();
 	// Award Hazardous Particles
 	window.hazardous_particles += new_hp;
 	window.hazardous_particles_earned += new_hp;
