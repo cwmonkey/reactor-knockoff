@@ -522,8 +522,20 @@ window.refactor = function() {
 	// Award Hazardous Particles
 	window.hazardous_particles += new_hp;
 	window.hazardous_particles_earned += new_hp;
-	update_hazardous_particles_display();
+	// Perform a full reboot and refund
+	window.reboot(true);
+	// Wipe all Exotic Particles
+	game.exotic_particles = 0;
+	game.current_exotic_particles = 0;
+	total_exotic_particles = 0;
 
+	// Update EP displays
+	ui.say('var', 'exotic_particles', game.exotic_particles);
+	ui.say('var', 'current_exotic_particles', game.current_exotic_particles);
+	ui.say('var', 'total_exotic_particles', total_exotic_particles);
+	
+	update_hazardous_particles_display();
+	
 };	
 	
 /////////////////////////////
