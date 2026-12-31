@@ -467,7 +467,19 @@ var loads = function(rks) {
 }
 
 game.loads = loads;
+	
+/////////////////////////////
+// Highest Ever Exotic Particles
+/////////////////////////////
 
+var update_highest_ever_exotic_particles = function() {
+    var total_produced = total_exotic_particles + game.exotic_particles;
+
+    if (total_produced > window.highest_ever_exotic_particles) {
+        window.highest_ever_exotic_particles = total_produced;
+    }
+};
+	
 /////////////////////////////
 // Reboot (Decoupled)
 /////////////////////////////
@@ -1927,6 +1939,7 @@ var offline_ticks = function(ticks) {
 
 	if ( ep_gain > 0 ) {
 		game.exotic_particles += ep_gain;
+		update_highest_ever_exotic_particles();
 		ui.say('var', 'exotic_particles', game.exotic_particles);
 	}
 
@@ -2117,6 +2130,7 @@ var _game_loop = function() {
 
 					if ( ep_gain > 0 ) {
 						game.exotic_particles += ep_gain;
+						update_highest_ever_exotic_particles();
 						ui.say('var', 'exotic_particles', game.exotic_particles);
 					}
 				}
@@ -2541,6 +2555,7 @@ var check_objectives = function() {
 			ui.say('var', 'current_money', game.current_money);
 		} else if ( objective.ep_reward ) {
 			game.exotic_particles += objective.ep_reward;
+			update_highest_ever_exotic_particles();
 			ui.say('var', 'exotic_particles', game.exotic_particles);
 		}
 
