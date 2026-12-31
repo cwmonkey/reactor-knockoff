@@ -356,6 +356,7 @@ var loads = function(rks) {
 		window.hazardous_particles = rks.hazardous_particles || 0;
 		window.highest_ever_exotic_particles = rks.highest_ever_exotic_particles || 0;
 		window.hazardous_particles_earned = rks.hazardous_particles_earned || 0;
+		ui.say('var', 'highest_ever_exotic_particles', window.highest_ever_exotic_particles);
 		ui.say('var', 'total_exotic_particles', total_exotic_particles);
 
 		max_heat = rks.max_heat || max_heat;
