@@ -663,7 +663,7 @@ window.upgrades = function(game) {
 			onclick: function(upgrade) {
 				game.epart_onclick(upgrade);
 			}
-		}
+		},
 		{
     		id: 'test_hazardous',
     		type: 'hazardous_upgrade_upgrades',
@@ -672,7 +672,7 @@ window.upgrades = function(game) {
    		 	cost: 1,
     		multiplier: 1,
     		onclick: function(upgrade) {}
-		},
+		}
 	];
 
 	for ( var i = 1; i <= 6; i++ ) {
