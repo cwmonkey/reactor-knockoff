@@ -889,6 +889,7 @@ menu {
 #perpetual_capacitors .image,
 #active_venting .image,
 #active_exchangers .image,
+#efficient_capacitors .image,
 #improved_power_lines .image,
 #improved_wiring .image {
 	background-image: url("../img/capacitor_1.gif");
