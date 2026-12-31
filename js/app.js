@@ -1518,6 +1518,9 @@ var upgrade_func = function(upgrade) {
 	) {
 		game.current_exotic_particles -= upgrade.ecost;
 		ui.say('var', 'current_exotic_particles', game.current_exotic_particles);
+	} else if ( upgrade.hcost && window.hazardous_particles >= upgrade.hcost ) {
+    	window.hazardous_particles -= upgrade.hcost;
+    	update_hazardous_particles_display();
 	} else if ( upgrade.cost && game.current_money >= upgrade.cost ) {
 		game.current_money -= upgrade.cost;
 		ui.say('var', 'current_money', game.current_money);
@@ -1574,6 +1577,11 @@ window.check_upgrades_affordability = function( ) {
 					upgrade.ecost
 					&& (!upgrade.erequires || game.upgrade_objects[upgrade.erequires].level)
 					&& (game.current_exotic_particles > upgrade.ecost)
+				)
+				||
+				(
+   			 		upgrade.hcost
+    				&& window.hazardous_particles >= upgrade.hcost
 				)
 			)
 		) {
