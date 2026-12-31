@@ -353,18 +353,23 @@ var loads = function(rks) {
 		game.exotic_particles = rks.exotic_particles || game.exotic_particles;
 		game.current_exotic_particles = rks.current_exotic_particles || game.current_exotic_particles;
 		total_exotic_particles = rks.total_exotic_particles || total_exotic_particles;
+
 		window.hazardous_particles = rks.hazardous_particles || 0;
 		window.highest_ever_exotic_particles = rks.highest_ever_exotic_particles || 0;
-		document.getElementById('highest_ever_exotic_particles').textContent =
-   	 		window.highest_ever_exotic_particles.toLocaleString();
 		window.hazardous_particles_earned = rks.hazardous_particles_earned || 0;
-		ui.say('var', 'highest_ever_exotic_particles', window.highest_ever_exotic_particles);
-		ui.say('var', 'total_exotic_particles', total_exotic_particles);
 
-		max_heat = rks.max_heat || max_heat;
-		game.manual_heat_reduce = rks.manual_heat_reduce || game.manual_heat_reduce;
-		game.paused = rks.paused || game.paused;
-		current_objective = rks.current_objective || current_objective;
+		// Update HEEP for existing saves
+		window.highest_ever_exotic_particles = Math.max(
+    		window.highest_ever_exotic_particles,
+    		total_exotic_particles + game.exotic_particles
+		);
+
+		// Update HEEP display
+		document.getElementById('highest_ever_exotic_particles').textContent =
+    		window.highest_ever_exotic_particles.toLocaleString();
+
+ui.say('var', 'highest_ever_exotic_particles', window.highest_ever_exotic_particles);
+ui.say('var', 'total_exotic_particles', total_exotic_particles);
 
 		protium_particles = rks.protium_particles || protium_particles;
 		// If ether offline tick been disabled in the save or game
