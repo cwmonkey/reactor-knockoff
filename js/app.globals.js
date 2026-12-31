@@ -137,3 +137,7 @@ window.updateProperty = function() {
 }
 
 })();
+
+hazardous_particles: 0,
+highest_ever_exotic_particles: 0,
+hazardous_particles_earned: 0,
