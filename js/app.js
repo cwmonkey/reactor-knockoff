@@ -355,6 +355,8 @@ var loads = function(rks) {
 		total_exotic_particles = rks.total_exotic_particles || total_exotic_particles;
 		window.hazardous_particles = rks.hazardous_particles || 0;
 		window.highest_ever_exotic_particles = rks.highest_ever_exotic_particles || 0;
+		document.getElementById('highest_ever_exotic_particles').textContent =
+   	 		window.highest_ever_exotic_particles.toLocaleString();
 		window.hazardous_particles_earned = rks.hazardous_particles_earned || 0;
 		ui.say('var', 'highest_ever_exotic_particles', window.highest_ever_exotic_particles);
 		ui.say('var', 'total_exotic_particles', total_exotic_particles);
