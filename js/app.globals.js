@@ -111,9 +111,6 @@ performance.now = (function() {
 // as the set function can be called mulitple times per tick
 // eg: heat_contained updates where tile heat resetted back to original (0) at the end of the tick
 var property_buffer = new Map();
-var hazardous_particles = 0;
-var highest_ever_exotic_particles = 0;
-var hazardous_particles_earned = 0;
 
 // Function to add setter, updated and property to object
 window.addProperty = function(name, value) {
