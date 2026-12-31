@@ -681,6 +681,11 @@ menu {
 	max-width: 37em;
 	margin: 2em auto 0;
 	text-align: center;
+	
+}
+
+#heep_display {
+    margin-bottom: 1.5em;
 }
 
 #reactor_upgrades .explanitory button {
