@@ -180,6 +180,7 @@ var heat_multiplier;
 var protium_particles;
 
 var total_exotic_particles = 0;
+var fuelcell_count = 0;
 
 var set_defaults = function() {
 	game.current_heat = 0;
@@ -1048,7 +1049,13 @@ var Part = class {
 			.replace(/%multi_cell_description/, multi_cell_description)
 			.replace(/%power_increase/, fmt(this.power_increase))
 			.replace(/%heat_increase/, fmt(this.heat_increase))
-			.replace(/%reactor_power/, fmt(this.reactor_power))
+			.replace(/%reactor_power/, fmt(
+   			 	this.reactor_power * (
+        			this.part.category === 'capacitor'
+            			? 1 + 0.02 * game.capacitor_fuelcell_multiplier * fuelcell_count
+            			: 1
+    			)
+			))
 			.replace(/%reactor_heat/, fmt(this.reactor_heat))
 			.replace(/%ticks/, fmt(this.ticks))
 			.replace(/%containment/, fmt(this.containment))
