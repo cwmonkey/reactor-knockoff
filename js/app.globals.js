@@ -141,3 +141,6 @@ window.updateProperty = function() {
 
 })();
 
+window.hazardous_particles = 0;
+window.highest_ever_exotic_particles = 0;
+window.hazardous_particles_earned = 0;
