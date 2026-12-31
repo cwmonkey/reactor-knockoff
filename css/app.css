@@ -676,7 +676,8 @@ menu {
 }
 
 #reboot_section,
-#refund_section {
+#refund_section,
+#refactor_section {
 	max-width: 37em;
 	margin: 2em auto 0;
 	text-align: center;
