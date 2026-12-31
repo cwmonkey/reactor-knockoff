@@ -1479,7 +1479,10 @@ var upgrade_locations = {
 	experimental_cells: $('#experimental_cells'),
 	experimental_cells_boost: $('#experimental_cell_boost'),
 	experimental_parts: $('#experimental_parts'),
-	experimental_particle_accelerators: $('#experimental_particle_accelerators')
+	experimental_particle_accelerators: $('#experimental_particle_accelerators'),
+	hazardous_new_cells: $('#hazardous_new_cells'),
+	hazardous_cell_upgrades: $('#hazardous_cell_upgrades'),
+	hazardous_upgrade_upgrades: $('#hazardous_upgrade_upgrades')
 };
 
 var create_upgrade = function(u) {
