@@ -521,6 +521,7 @@ window.refactor = function() {
 	// Award Hazardous Particles
 	window.hazardous_particles += new_hp;
 	window.hazardous_particles_earned += new_hp;
+	update_hazardous_particles_display();
 
 };	
 	
