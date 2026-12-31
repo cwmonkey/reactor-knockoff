@@ -316,6 +316,9 @@ var saves = function() {
 			exotic_particles: game.exotic_particles,
 			current_exotic_particles: game.current_exotic_particles,
 			total_exotic_particles: total_exotic_particles,
+			hazardous_particles: game.hazardous_particles,
+			highest_ever_exotic_particles: game.highest_ever_exotic_particles,
+			hazardous_particles_earned: game.hazardous_particles_earned,
 			buttons_state: game.ui.toggle_buttons_saves(),
 			protium_particles: protium_particles,
 			current_objective: current_objective,
@@ -350,6 +353,9 @@ var loads = function(rks) {
 		game.exotic_particles = rks.exotic_particles || game.exotic_particles;
 		game.current_exotic_particles = rks.current_exotic_particles || game.current_exotic_particles;
 		total_exotic_particles = rks.total_exotic_particles || total_exotic_particles;
+		game.hazardous_particles = rks.hazardous_particles || 0;
+		game.highest_ever_exotic_particles = rks.highest_ever_exotic_particles || 0;
+		game.hazardous_particles_earned = rks.hazardous_particles_earned || 0;
 		ui.say('var', 'total_exotic_particles', total_exotic_particles);
 
 		max_heat = rks.max_heat || max_heat;
