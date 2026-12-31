@@ -368,14 +368,6 @@ var loads = function(rks) {
 		// Update HEEP display
 		document.getElementById('highest_ever_exotic_particles').textContent =
     		window.highest_ever_exotic_particles.toLocaleString();
-		
-		var update_hazardous_particles_display = function() {
-    		document.getElementById('hazardous_particles').textContent =
-        		window.hazardous_particles.toLocaleString();
-
-    		document.getElementById('total_hazardous_particles').textContent =
-        		window.hazardous_particles_earned.toLocaleString();
-		};
 
 ui.say('var', 'highest_ever_exotic_particles', window.highest_ever_exotic_particles);
 ui.say('var', 'total_exotic_particles', total_exotic_particles);
@@ -498,6 +490,14 @@ var update_highest_ever_exotic_particles = function() {
 
     document.getElementById('highest_ever_exotic_particles').textContent =
         window.highest_ever_exotic_particles.toLocaleString();
+};
+
+var update_hazardous_particles_display = function() {
+    document.getElementById('hazardous_particles').textContent =
+        window.hazardous_particles.toLocaleString();
+
+    document.getElementById('total_hazardous_particles').textContent =
+        window.hazardous_particles_earned.toLocaleString();
 };
 	
 /////////////////////////////
