@@ -358,6 +358,7 @@ var loads = function(rks) {
 		window.highest_ever_exotic_particles = rks.highest_ever_exotic_particles || 0;
 		window.hazardous_particles_earned = rks.hazardous_particles_earned || 0;
 		update_hazardous_particles_display();
+		update_refactor_reward_display();
 
 		// Update HEEP for existing saves
 		window.highest_ever_exotic_particles = Math.max(
