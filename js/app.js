@@ -510,6 +510,9 @@ window.refactor = function() {
         0,
         total_milestone_reward - window.hazardous_particles_earned
     );
+	// Award Hazardous Particles
+	window.hazardous_particles += new_hp;
+	window.hazardous_particles_earned += new_hp;
 
 };	
 	
