@@ -480,8 +480,10 @@ var update_highest_ever_exotic_particles = function() {
 
     if (total_produced > window.highest_ever_exotic_particles) {
         window.highest_ever_exotic_particles = total_produced;
-		ui.say('var', 'highest_ever_exotic_particles', window.highest_ever_exotic_particles);
     }
+
+    document.getElementById('highest_ever_exotic_particles').textContent =
+        window.highest_ever_exotic_particles.toLocaleString();
 };
 	
 /////////////////////////////
