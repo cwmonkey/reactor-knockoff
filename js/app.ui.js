@@ -519,6 +519,15 @@ $('#refund').onclick = function(event) {
 	reboot(true);
 };
 
+$('#refactor').onclick = function(event) {
+    event.preventDefault();
+
+    var response = confirm("Are you sure? This will completely reset your progress in exchange for Hazardous Particles.");
+    if ( !response ) return;
+
+    refactor();
+};
+
 /////////////////////////////
 // Reduce Heat Manually
 /////////////////////////////
